@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "energy_storage_model_project"
+version = "0.1.0"
+description = "A simple energy storage model to optimize dispatch based on market prices."
+authors = ["Your Name <your.email@example.com>"]
+license = "MIT"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+pandas = "^1.3"
+matplotlib = "^3.4"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

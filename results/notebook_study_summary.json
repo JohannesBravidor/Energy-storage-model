@@ -1,0 +1,16 @@
+{
+  "study_keys": [
+    "config",
+    "market_scenarios",
+    "contract_grids",
+    "results",
+    "accounting",
+    "rolling_results",
+    "sensitivity_results",
+    "elapsed_seconds"
+  ],
+  "scenarios": [
+    "base"
+  ],
+  "elapsed_seconds": 0.23343896865844727
+}
