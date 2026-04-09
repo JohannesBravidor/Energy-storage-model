@@ -1,0 +1,261 @@
+\documentclass[11pt,oneside,openany]{book}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{parskip}
+\usepackage{ragged2e}
+\usepackage{setspace}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\setstretch{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\fancyhead[R]{Asset-Backed Trading Strategy}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\fancyhead[R]{Asset-Backed Trading Strategy}}
+\setcounter{tocdepth}{1}
+\begin{document}
+\frontmatter
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{0.6cm}
+\begin{flushright}
+{\large Asset-Backed Trading Strategy}
+\end{flushright}
+\vspace{0.4cm}
+\hrule
+\vspace{2.2cm}
+\begin{center}
+{\Huge\bfseries Valuing and Hedging a Gas Storage Agreement\par}
+\vspace{0.8cm}
+{\Large Commercial Optionality, Hedge Performance and Cashflow Realization\par}
+\vspace{1.2cm}
+{\Large Johannes Bravidor\par}
+\vspace{0.5cm}
+{\large \today\par}
+\end{center}
+\vfill
+\end{titlepage}
+\thispagestyle{plain}
+\tableofcontents
+\mainmatter
+\chapter{Introduction and Market Context}
+The following market-context exhibits place the modeled storage problem in a real European setting. They show the cross-country scale of underground gas storage and the operating history of the Rehden facility, which together anchor the later valuation and hedging results in observable physical constraints and inventory behavior.
+
+No charts generated.
+
+\chapter{Asset and Contract Setup}
+\section{Economic comparison across contract structures}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{value_comparison.png}}
+\caption{Gross and Net Storage Values Across the Configured Contract Variants. The spread between outcomes shows the economic cost of contractual constraints and charges.}
+\end{figure}
+
+\section{Overview}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_cashflow_min_fill.png}}
+\caption{Rolling Cashflow Min Fill}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_cashflow_no_min_fill.png}}
+\caption{Rolling Cashflow No Min Fill}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_delta_min_fill.png}}
+\caption{Rolling Delta Min Fill}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_delta_no_min_fill.png}}
+\caption{Rolling Delta No Min Fill}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_fifo_valuation_min_fill.png}}
+\caption{Rolling Fifo Valuation Min Fill}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_fifo_valuation_no_min_fill.png}}
+\caption{Rolling Fifo Valuation No Min Fill}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_inventory_min_fill.png}}
+\caption{Rolling Inventory Min Fill}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_inventory_no_min_fill.png}}
+\caption{Rolling Inventory No Min Fill}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_price_min_fill.png}}
+\caption{Rolling Price Min Fill}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{rolling_price_no_min_fill.png}}
+\caption{Rolling Price No Min Fill}
+\end{figure}
+
+\chapter{Market and Valuation Framework}
+\section{Simulated market environment}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{market_scenario_high_vol.png}}
+\caption{Simulated Spot Paths and Forward Curve for the High-Volatility Scenario. This frames the opportunity set that storage optimization and hedging can monetize.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{market_scenario_low_vol.png}}
+\caption{Simulated Spot Paths and Forward Curve for the Low-Volatility Scenario. This frames the opportunity set that storage optimization and hedging can monetize.}
+\end{figure}
+
+\chapter{Operational Flexibility}
+\section{Inventory policy under alternative constraints}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{inventory_comparison_high_vol.png}}
+\caption{Inventory Trajectories by Contract for the High-Volatility Scenario. Differences in fill patterns show how contract design reshapes seasonal value capture.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{inventory_comparison_intrinsic.png}}
+\caption{Inventory Trajectories by Contract for the Intrinsic Case. Differences in fill patterns show how contract design reshapes seasonal value capture.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{inventory_comparison_low_vol.png}}
+\caption{Inventory Trajectories by Contract for the Low-Volatility Scenario. Differences in fill patterns show how contract design reshapes seasonal value capture.}
+\end{figure}
+
+\chapter{Value Drivers and Sensitivities}
+\section{Distribution of economic outcomes}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{value_histograms_gross_vs_net.png}}
+\caption{Distribution of Gross and Net Storage Values. The separation between distributions shows how operating costs compress upside.}
+\end{figure}
+
+\chapter{Hedging Strategy and Performance}
+\section{Hedge demand implied by optionality}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{delta_comparison_high_vol.png}}
+\caption{Delta Comparison for the High-Volatility Scenario. This indicates where hedge demand concentrates across scenarios and along the curve.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{delta_comparison_intrinsic.png}}
+\caption{Delta Comparison for the Intrinsic Case. This indicates where hedge demand concentrates across scenarios and along the curve.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{delta_comparison_low_vol.png}}
+\caption{Delta Comparison for the Low-Volatility Scenario. This indicates where hedge demand concentrates across scenarios and along the curve.}
+\end{figure}
+
+\chapter{Accounting and Cashflow Realization}
+\section{Accounting measurement of stored value}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{fifo_valuation_min_fill_high_vol.png}}
+\caption{FIFO Quantity, FIFO Book Value and Mark-to-Market Inventory for the Minimum-Fill Contract in the High-Volatility Scenario. This reconciles physical inventory economics with the reported accounting carrying value.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{fifo_valuation_min_fill_intrinsic.png}}
+\caption{FIFO Quantity, FIFO Book Value and Mark-to-Market Inventory for the Minimum-Fill Contract in the Intrinsic Case. This reconciles physical inventory economics with the reported accounting carrying value.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{fifo_valuation_min_fill_low_vol.png}}
+\caption{FIFO Quantity, FIFO Book Value and Mark-to-Market Inventory for the Minimum-Fill Contract in the Low-Volatility Scenario. This reconciles physical inventory economics with the reported accounting carrying value.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{fifo_valuation_no_min_fill_high_vol.png}}
+\caption{FIFO Quantity, FIFO Book Value and Mark-to-Market Inventory for the No-Min-Fill Contract in the High-Volatility Scenario. This reconciles physical inventory economics with the reported accounting carrying value.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{fifo_valuation_no_min_fill_intrinsic.png}}
+\caption{FIFO Quantity, FIFO Book Value and Mark-to-Market Inventory for the No-Min-Fill Contract in the Intrinsic Case. This reconciles physical inventory economics with the reported accounting carrying value.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{fifo_valuation_no_min_fill_low_vol.png}}
+\caption{FIFO Quantity, FIFO Book Value and Mark-to-Market Inventory for the No-Min-Fill Contract in the Low-Volatility Scenario. This reconciles physical inventory economics with the reported accounting carrying value.}
+\end{figure}
+
+\section{Realized cash conversion}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{cumulative_cashflow_min_fill_high_vol.png}}
+\caption{Cumulative Realized Cashflow and PnL Components for the Minimum-Fill Contract in the High-Volatility Scenario. This shows when embedded optionality is converted into realized cash generation.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{cumulative_cashflow_min_fill_intrinsic.png}}
+\caption{Cumulative Realized Cashflow and PnL Components for the Minimum-Fill Contract in the Intrinsic Case. This shows when embedded optionality is converted into realized cash generation.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{cumulative_cashflow_min_fill_low_vol.png}}
+\caption{Cumulative Realized Cashflow and PnL Components for the Minimum-Fill Contract in the Low-Volatility Scenario. This shows when embedded optionality is converted into realized cash generation.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{cumulative_cashflow_no_min_fill_high_vol.png}}
+\caption{Cumulative Realized Cashflow and PnL Components for the No-Min-Fill Contract in the High-Volatility Scenario. This shows when embedded optionality is converted into realized cash generation.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{cumulative_cashflow_no_min_fill_intrinsic.png}}
+\caption{Cumulative Realized Cashflow and PnL Components for the No-Min-Fill Contract in the Intrinsic Case. This shows when embedded optionality is converted into realized cash generation.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.96\textwidth]{\detokenize{cumulative_cashflow_no_min_fill_low_vol.png}}
+\caption{Cumulative Realized Cashflow and PnL Components for the No-Min-Fill Contract in the Low-Volatility Scenario. This shows when embedded optionality is converted into realized cash generation.}
+\end{figure}
+
+\end{document}
